@@ -1,0 +1,73 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+!include massey.puml
+
+
+actor Member as member
+participant "Trustee" as trustee
+participant "SMSF" as fund
+participant "SuperStream" as superstream
+participant "Existing Fund" as oldfund
+participant "Employer" as employer
+participant "ASX/US Broker" as market
+actor "SMSF Auditor" as auditor
+participant "ATO" as ato
+actor Beneficiary as beneficiary
+
+== 1. Establishment ==
+member -> trustee ++ : Choose trustee structure (individual / corporate)
+trustee -> fund --: Execute trust deed
+fund -> ato: Apply for ABN/TFN, elect to be regulated
+fund -> fund: Open bank account
+fund -> superstream: Register ESA
+
+== 2. Rollover in ==
+member -> superstream: Request rollover from existing fund
+superstream -> oldfund: Rollover request
+oldfund -> superstream: Transfer balance
+superstream -> fund: Deposit rollover funds
+fund -> fund: Reconcile against SuperStream message
+
+== 3. Contributions ==
+employer -> superstream: Employer SG / salary sacrifice
+member -> superstream: Personal contributions
+superstream -> fund: Credit contribution
+fund -> fund: Check against annual caps
+
+== 4. Investment ==
+trustee -> fund: Approve investment strategy (diversification, liquidity, risk, insurance)
+fund -> market: Buy/sell ASX & US securities
+market -> fund: Confirm holdings
+
+== 5. Ongoing compliance monitoring ==
+loop continuously, not just at audit time
+fund -> fund: Sole purpose test
+fund -> fund: In-house asset test
+fund -> fund: Related-party rules check
+end
+
+== 6. Pension phase transition ==
+member -> trustee: Meets condition of release (retirement, age 65, etc.)
+trustee -> fund: Transition balance to pension phase (up to Transfer Balance Cap)
+fund -> fund: Update tax treatment
+
+== 7. Annual independent audit ==
+fund -> auditor: Provide fund records
+auditor -> fund: Audit report
+
+== 8. SMSF Annual Return ==
+fund -> ato: Lodge SAR (tax return + regulatory info + contributions)
+
+== 9. Benefit payment / death / wind-up ==
+alt benefit payment
+    fund -> member: Pay lump sum / pension
+else death
+    fund -> beneficiary: Pay per binding death benefit nomination / trustee discretion
+else wind-up
+    fund -> auditor: Final audit
+    fund -> ato: Final SAR
+    fund -> fund: Distribute / rollover remaining assets
+    fund -> ato: Deregister
+end
+
+@enduml

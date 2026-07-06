@@ -1,0 +1,80 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+!include massey.puml
+
+actor Customer as customer
+participant "FinCom (Order Engine)" as fincom
+participant "Ledger / Account" as ledger
+participant "FinClear (ASX partner)" as finclear
+participant "DriveWealth (US partner)" as drivewealth
+participant "Exchange" as exchange
+participant "Clearing House" as clearing
+participant "Custody" as custody
+
+== 1. Pre-trade checks ==
+customer -> fincom: Buy 10 NAB
+fincom -> ledger: Auth, account status, buying power check
+ledger --> fincom: Available / cleared cash confirmed
+fincom -> ledger: Reserve cash (available -> reserved)
+note right: Reject if insufficient
+
+== 2. Order capture ==
+fincom -> fincom: Create order (type + internal id + idempotency key), persist
+fincom -> fincom: emit OrderPlaced
+
+== 3. Routing to market ==
+alt ASX
+    fincom -> finclear: Route order
+else US
+    fincom -> drivewealth: Route order
+end
+
+== 4. Execution / fill ==
+alt ASX
+    finclear -> exchange: Submit order
+    exchange --> finclear: Fill (full / partial / unfilled)
+    finclear --> fincom: Fills (price, quantity, time)
+else US
+    drivewealth -> exchange: Submit order
+    exchange --> drivewealth: Fill (full / partial / unfilled)
+    drivewealth --> fincom: Fills (price, quantity, time)
+end
+fincom -> fincom: emit OrderFilled / OrderPartiallyFilled
+
+== 5. Confirmation ==
+fincom -> customer: Show fill
+fincom -> ledger: Update positions (pending settlement)
+
+== 6. Clearing ==
+alt ASX
+    finclear -> clearing: Novate via CHESS / ASX Clear
+else US
+    drivewealth -> clearing: DriveWealth clearing
+end
+clearing -> clearing: Net obligations, manage counterparty risk
+
+== 7. Settlement ==
+alt ASX (T+2)
+    clearing -> ledger: Exchange cash for securities
+else US (T+1)
+    clearing -> ledger: Exchange cash for securities
+end
+ledger -> ledger: Cash reserved -> settled-out
+ledger -> ledger: Shares register to customer's holding
+
+== 8. Custody / registration ==
+alt ASX
+    custody -> customer: Shares under customer's own HIN in CHESS (legal ownership)
+else US
+    custody -> customer: Shares held in custody by DriveWealth (beneficial ownership, street name)
+end
+
+== 9. Reconciliation ==
+alt ASX
+    fincom -> finclear: Reconcile ledger vs partner records
+else US
+    fincom -> drivewealth: Reconcile ledger vs partner records
+end
+note over fincom: Each cycle (file 02)
+
+@enduml

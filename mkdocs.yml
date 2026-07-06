@@ -1,0 +1,17 @@
+site_name: Engineering Technical Lead - Interview Prep
+nav:
+    - Home: index.md
+    - 'Company Deep Dive': '00-company-stake-deep-dive.md'
+    - 'Distributed Systems': '01-distributed-systems-and-databases.md'
+    - 'API Resilience': '02-api-resilience-and-integrations.md'
+    - 'Reliability & Observability': '03-reliability-observability-incidents.md'
+    - 'Architecture & Scalability': '04-architecture-and-scalability.md'
+    - 'Fintech & Investing Domain': '05-a-fintech-investing-domain.md'
+    - 'SMSF Product Domain': '05-b-smsf-product-domain.md'
+    - 'People Leadership': '06-people-leadership-and-coaching.md'
+    - 'Delivery & Process': '07-delivery-and-engineering-process.md'
+    - 'Cross-functional & Risk': '08-cross-functional-risk-compliance.md'
+    - 'Behavioural (STAR)': '09-behavioural-star-stories.md'
+    - 'System Design': '10-system-design-practice.md'
+    - 'Questions to Ask': '11-questions-to-ask-them.md'
+    - 'Raw Notes': 'topics.md'
