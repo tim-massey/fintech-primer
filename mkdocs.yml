@@ -1,7 +1,8 @@
-site_name: Engineering Technical Lead - Interview Prep
+site_name: FinCom - Interview Prep
+site_url: https://tim-massey.github.io/fintech-primer/
 nav:
     - Home: index.md
-    - 'Company Deep Dive': '00-company-stake-deep-dive.md'
+    - 'Company Deep Dive': '00-company-fincom-deep-dive.md'
     - 'Distributed Systems': '01-distributed-systems-and-databases.md'
     - 'API Resilience': '02-api-resilience-and-integrations.md'
     - 'Reliability & Observability': '03-reliability-observability-incidents.md'

@@ -1,7 +1,7 @@
-# 05-b — SMSF Product Domain Knowledge (Stake Super)
+# 05-b — SMSF Product Domain Knowledge (FinCom Super)
 
 > **Your team's product.** File 05-a covers the brokerage (order → settlement → custody). This file
-> covers **Stake Super** — the self-managed super fund (SMSF) establishment + administration +
+> covers **FinCom Super** — the self-managed super fund (SMSF) establishment + administration +
 > investing product you're joining. An SMSF is not "an account with tax perks" — it's a **trust
 > with its own legal identity, its own regulator relationship, and its own compliance regime that
 > sits on top of the brokerage ledger.** Get the entity model right and everything else — multi-
@@ -14,7 +14,7 @@
 - A **self-managed super fund** is a trust, regulated as a superannuation entity, whose **members
   are also its trustees** (or directors of a corporate trustee). Up to **6 members**. Contrast with
   industry/retail super: there, a professional trustee runs a fund for thousands of unrelated
-  members; here, the members run it themselves — Stake Super provides the establishment, admin,
+  members; here, the members run it themselves — FinCom Super provides the establishment, admin,
   and investing tooling that makes that feasible for a lay trustee.
 - **Individual trustees vs corporate trustee** — each member is a trustee personally, or a company
   (with each member as director) is the trustee. Corporate trustee is the more common/recommended
@@ -25,8 +25,8 @@
   an **Electronic Service Address (ESA)** for SuperStream, and electing to be a **regulated fund**
   with the ATO.
 - **This sits on top of the brokerage, it doesn't replace it.** Once established, an SMSF still
-  needs to buy/sell ASX and US securities — so Stake Super is a compliance/administration/tax
-  layer wrapped around the same trading engine as Stake AUS/Wall St, plus a cash/bank account the
+  needs to buy/sell ASX and US securities — so FinCom Super is a compliance/administration/tax
+  layer wrapped around the same trading engine as FinCom AUS/Wall St, plus a cash/bank account the
   fund holds directly.
 
 ## 2. The life of an SMSF (memorise this end to end — it's the SMSF analogue of file 05-a §1)
@@ -35,7 +35,7 @@
    to be regulated, bank account opened, ESA registered for SuperStream.
 2. **Rollover in** — the member's existing super (from an industry/retail fund) is consolidated
    into the new SMSF via **SuperStream** (a mandated electronic data-and-payment standard —
-   engineering-wise, this is Stake Super's equivalent of a partner integration like DriveWealth/
+   engineering-wise, this is FinCom Super's equivalent of a partner integration like DriveWealth/
    FinClear in file 02: async, third-party, must reconcile).
 3. **Contributions** — ongoing employer SG, salary sacrifice, personal contributions flow in, also
    via SuperStream, against annual **caps** (§3).
@@ -81,7 +81,7 @@
   detail worth knowing exists, not depth.
 - Engineering wrinkle: caps are **per-member, per-financial-year, across *all* the member's super
   funds** — not just this SMSF. A member could have another fund elsewhere. Cap tracking is
-  necessarily imperfect from Stake Super's view alone and leans on ATO-reported data
+  necessarily imperfect from FinCom Super's view alone and leans on ATO-reported data
   reconciliation, similar in spirit to file 02's reconciliation-against-partner-truth pattern.
 
 ## 4. Multi-member fund accounting — the SMSF-specific ledger wrinkle
@@ -119,7 +119,7 @@
 - **Borrowing restrictions / LRBA** — SMSFs generally can't borrow, except via a **Limited
   Recourse Borrowing Arrangement**: a loan to acquire a single asset, held in a separate bare
   trust, where the lender's recourse is limited to that one asset (can't touch the rest of the
-  fund). Complex, high-scrutiny, usually property — good to know exists even if Stake Super's
+  fund). Complex, high-scrutiny, usually property — good to know exists even if FinCom Super's
   scope is securities-only.
 - **Residency test** — the fund must have **central management and control in Australia** and
   satisfy an active-member test to remain a complying fund. Members moving overseas long-term is a
@@ -146,7 +146,7 @@
   recurring, high-stakes "partner integration" even though the auditor isn't a system you call.
 - **Transfer Balance Cap (TBC)** — a personal, indexed cap (~$1.9M–$2M depending on the FY;
   indexes over time — verify current figure) tracked **at the individual member level across all
-  of their super funds**, not just this one. Engineering wrinkle: Stake Super can't always know a
+  of their super funds**, not just this one. Engineering wrinkle: FinCom Super can't always know a
   member's true TBC usage from its own data alone if they have pension interests elsewhere — this
   is tracked centrally by the ATO's Transfer Balance Account Report system, and funds report into
   it, they don't own the source of truth.
@@ -170,12 +170,12 @@
   assets," "SMSF Annual Return") — written at exactly the right altitude, and it's the source of
   truth your compliance logic ultimately has to match.
 - **MoneySmart's SMSF pages** (ASIC's consumer site) — good for the plain-English member-facing
-  framing, useful for understanding what Stake Super's UI is trying to communicate to trustees who
+  framing, useful for understanding what FinCom Super's UI is trying to communicate to trustees who
   are not accountants.
 - **Ask your new team directly**: which parts of the compliance checks (§5) are automated today vs
   manual/administrator-reviewed, how SuperStream integration is architected, whether assets are
   segregated or pooled by default, and how the annual audit data package gets assembled. These are
-  the fastest way to convert this file from theory into "how Stake Super actually works."
+  the fastest way to convert this file from theory into "how FinCom Super actually works."
 
 ---
 
@@ -192,7 +192,7 @@
   and contributions) and the independent annual SMSF audit — both need clean, reconciled,
   auditable data flowing out of the platform.
 - *"What ties this back to the brokerage engine?"* → Trades still execute through the same
-  order/settlement/custody pipeline as file 05-a — Stake Super is the compliance and multi-member
+  order/settlement/custody pipeline as file 05-a — FinCom Super is the compliance and multi-member
   administration layer wrapped around it, not a separate trading stack.
 
 ## Brush-up checklist
@@ -206,5 +206,5 @@
 - [ ] ATO = primary regulator/SAR; ASIC = advice + auditor registration; independent annual audit
       is mandatory and separate from the fund's administrator.
 - [ ] Transfer Balance Cap is tracked per-member across *all* their funds, not just this one.
-- [ ] Have read the ATO's SMSF guidance pages and know which compliance checks Stake Super
+- [ ] Have read the ATO's SMSF guidance pages and know which compliance checks FinCom Super
       automates today (ask the team — don't assume).

@@ -1,6 +1,6 @@
 # 10 — System Design Practice
 
-> For a technical lead at a broker, expect a **live design exercise** — likely on a Stake-shaped
+> For a technical lead at a broker, expect a **live design exercise** — likely on a FinCom-shaped
 > problem. This file gives you a **method**, then **worked prompts** with the points an interviewer
 > is listening for. Practise at least two of these out loud, on a whiteboard, timed (~40 min).
 > They're scoring your *reasoning and judgement*, not a perfect diagram.
@@ -12,7 +12,7 @@
 1. **Clarify & scope (don't skip — seniors always do this).** Functional requirements, scale
    (users, RPS, peak = market open), consistency needs, what's in/out of scope. Write assumptions
    down.
-2. **State the non-functionals & drivers** in priority order — for Stake: **correctness >
+2. **State the non-functionals & drivers** in priority order — for FinCom: **correctness >
    availability(market hours) > auditability > latency > cost** (file 04).
 3. **Define the core domain model & invariants** *before* boxes — for money problems, name the
    invariants ("no negative cash without authorisation," "every order maps to balanced ledger
@@ -31,7 +31,7 @@
 
 ---
 
-## Prompt 1 — Design Stake's order management + ledger system ⭐ (most likely)
+## Prompt 1 — Design FinCom's order management + ledger system ⭐ (most likely)
 
 **Clarify:** ASX + US? (yes, both). Market + limit orders? Fractional (US)? Scale ~750k users,
 spiky at market open. Correctness is paramount; no downtime in market hours.
@@ -73,7 +73,7 @@ unavailable cash; trade-time ≠ settlement-time (available/reserved/pending/set
 
 ## Prompt 2 — Design the reconciliation system
 
-**Clarify:** reconcile Stake's internal ledger against FinClear (CHESS holdings/cash) and
+**Clarify:** reconcile FinCom's internal ledger against FinClear (CHESS holdings/cash) and
 DriveWealth (US positions/cash); intraday + EOD; cents-accurate.
 
 **Beats:** ingest partner statements (files/API) → normalise via adapters → **compare** trade-by-
@@ -110,9 +110,9 @@ technical.
 
 ---
 
-## SMSF prompts (Stake Super) — most relevant now you're on that team
+## SMSF prompts (FinCom Super) — most relevant now you're on that team
 
-These map onto file 05-b. If the interview panel includes anyone from SMSF/Stake Super, or once
+These map onto file 05-b. If the interview panel includes anyone from SMSF/FinCom Super, or once
 you're onboarding, these are the prompts to actually rehearse — the trading-engine ones (1–5) are
 still your best *general* broker material, but these are the ones where domain fluency in the
 specific team is being tested.
@@ -144,7 +144,7 @@ Cap**, tracked partly *outside* this system (file 05-b §6).
   tax calculations are correct for *any historical date*, not just today — this is the "as-of" query
   requirement an audit will exercise.
 - **Contribution cap tracking service** consuming ATO-sourced data where possible (file 05-b §3) —
-  explicitly call out that Stake Super **cannot be the sole source of truth** for a member's caps
+  explicitly call out that FinCom Super **cannot be the sole source of truth** for a member's caps
   since they hold super elsewhere too; design for reconciliation against ATO figures, not
   authoritative computation in isolation.
 - **Audit export**: a point-in-time, immutable snapshot generator that reconstructs the full
@@ -217,7 +217,7 @@ retrofitted."
 - [ ] Can fold in the team/ownership angle when it's a lead-level prompt.
 - [ ] Can design the SMSF member-allocation ledger with effective-dated tax phase and
       segregated-vs-pooled apportionment (Prompt 6).
-- [ ] Can explain, out loud, why Stake Super can never be a fully authoritative source of truth for
+- [ ] Can explain, out loud, why FinCom Super can never be a fully authoritative source of truth for
       a member's contribution caps or Transfer Balance Cap (external funds exist) — and design for
       that honestly rather than overclaiming.
 - [ ] Can frame the annual audit package as a derived read-model over an immutable ledger, not a

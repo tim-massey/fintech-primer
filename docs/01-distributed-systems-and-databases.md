@@ -31,7 +31,7 @@ not absolutes — and that for a **broker/ledger** you bias hard toward **correc
 ## 2. CockroachDB (and the class of "distributed SQL" it represents)
 
 `topics.md` name-drops CockroachDB, so be able to speak to it specifically — and to the
-*category* (Spanner, CockroachDB, YugabyteDB, TiDB), because Stake may use a different one.
+*category* (Spanner, CockroachDB, YugabyteDB, TiDB), because FinCom may use a different one.
 
 **Why a broker likes this class of DB:**
 - **Distributed SQL with serializable isolation by default** — strong consistency *and*
@@ -95,7 +95,7 @@ it. Have the **expand/contract (parallel change)** pattern cold:
 
 ## 5. Distributed transaction ledgers (the crown jewel topic)
 
-A broker's ledger is the most interesting correctness problem at Stake. Be able to design one.
+A broker's ledger is the most interesting correctness problem at FinCom. Be able to design one.
 
 **Core principles:**
 - **Double-entry, append-only.** Every movement is **two balanced entries** (debit one account,
@@ -121,7 +121,7 @@ execution, and **settles** at T+2. Your ledger models all three; "balance" is a 
 number.
 
 **Distributed angle:** keep each customer's ledger **single-region / single-shard** so the
-money write is one fast strongly-consistent transaction. Cross-system movement (Stake ↔ FinClear
+money write is one fast strongly-consistent transaction. Cross-system movement (FinCom ↔ FinClear
 ↔ DriveWealth) is **asynchronous and reconciled** (see file 02), not a synchronous distributed
 transaction. This is the key insight: *you don't do 2PC across a third party you don't control —
 you do async + reconciliation + idempotency.*
@@ -143,7 +143,7 @@ you do async + reconciliation + idempotency.*
 
 ## Likely questions & one-line answers
 
-- *"How would you design Stake's cash ledger?"* → Double-entry, append-only, integer minor units,
+- *"How would you design FinCom's cash ledger?"* → Double-entry, append-only, integer minor units,
   idempotency keys, per-account single-region transactions, multi-state balances (available/
   reserved/settling), reconciled async against partners. (Then go deep — this is your showcase.)
 - *"How do you migrate a live schema during market hours?"* → Expand/contract, dual-write,

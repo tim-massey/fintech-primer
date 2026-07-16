@@ -1,3 +1,4 @@
+
 # 00 — FinCom: Company & Product Deep Dive
 
 > Goal: walk in able to describe *what FinCom actually is, how it makes money, how a trade

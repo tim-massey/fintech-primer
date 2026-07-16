@@ -45,9 +45,9 @@
 ## Tier 3 — strategy & the person interviewing you
 
 - "What's the engineering org's biggest priority this year, and how does this team contribute?"
-- "Where do you see the platform needing to be in two years to support Stake's growth — and what's
+- "Where do you see the platform needing to be in two years to support FinCom's growth — and what's
   the gap today?" *(Mirrors the JD's 2-year framing — shows you're thinking at their altitude.)*
-- *(To a senior leader)* "What's been the hardest part of scaling Stake's engineering, and what
+- *(To a senior leader)* "What's been the hardest part of scaling FinCom's engineering, and what
   would you do differently?"
 - *(To a peer/eng)* "What do you wish you'd known before joining? What keeps you here?"
 

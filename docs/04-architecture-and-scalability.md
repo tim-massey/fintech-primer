@@ -1,6 +1,6 @@
 # 04 — Architecture & Scalability
 
-> JD: *"Established clear technical direction and architectural standards that support Stake's
+> JD: *"Established clear technical direction and architectural standards that support FinCom's
 > long-term growth ambitions"* and *"strong technical judgement… architecture, platform and
 > operational decisions."* This file is about **how you reason and decide as the technical
 > authority** — less about reciting patterns, more about **judgement, trade-offs, and standards.**
@@ -13,7 +13,7 @@ The trap at this level is reciting buzzwords (microservices! event-driven! CQRS!
 **reasoning from constraints to a decision and being explicit about what you're trading away.**
 
 > Opening line for any architecture question: *"Before I pick an approach I want to be clear on
-> the constraints — for Stake that's: money correctness is non-negotiable, no downtime in market
+> the constraints — for FinCom that's: money correctness is non-negotiable, no downtime in market
 > hours, partner systems I don't control, regulatory auditability, and a team I need to be able to
 > own this. Those constraints rule a lot of 'clever' out before we start."*
 
@@ -76,9 +76,9 @@ Then show how the design serves them *in that order*.
   new system incrementally, retire the old. *This is exactly your Red Marker "founder-built chaos →
   API-first platform" story — name the pattern.*
 
-## 5. Build vs buy vs partner (a constant Stake decision)
+## 5. Build vs buy vs partner (a constant FinCom decision)
 
-Stake is itself a "partner the regulated hard parts, build the experience" bet. So have a crisp
+FinCom is itself a "partner the regulated hard parts, build the experience" bet. So have a crisp
 framework:
 - **Build** what is **core differentiation** (the experience, the ledger/recon, the data model).
 - **Buy/partner** what is **commodity, regulated, or capital-intensive** (clearing, KYC, payments,
@@ -118,7 +118,7 @@ the team makes good decisions without you. Concretely:
 
 ## Likely questions & crisp answers
 
-- *"How would you architect Stake's order/ledger platform?"* → Start from constraints (correctness
+- *"How would you architect FinCom's order/ledger platform?"* → Start from constraints (correctness
   > availability > auditability > speed > cost); bounded contexts with the ledger as the strict
   core; CQRS for reads; event-driven order lifecycle; async partner integration + reconciliation;
   partition by account. (See file 10 for the full worked version.)
@@ -135,6 +135,6 @@ the team makes good decisions without you. Concretely:
 - [ ] Can open any architecture answer with constraints/drivers in priority order.
 - [ ] Non-dogmatic monolith-vs-services position with extraction criteria.
 - [ ] CQRS + event-driven framing for a broker (strict writes, scalable reads).
-- [ ] Build/buy/partner framework — and why Stake's partner model is sound.
+- [ ] Build/buy/partner framework — and why FinCom's partner model is sound.
 - [ ] ADRs + paved roads as the "standards" mechanism (the lead-level answer).
 - [ ] Strangler-fig = Red Marker story, named.

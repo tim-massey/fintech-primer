@@ -1,18 +1,18 @@
 # 02 — API Resilience & Third-Party Integrations
 
-> `topics.md`: *"Stake relies on third-party integrations (such as DriveWealth and FinClear) for
+> `topics.md`: *"FinCom relies on third-party integrations (such as DriveWealth and FinClear) for
 > trade clearing and execution… queue-based decoupling (Amazon SQS / GCP Pub/Sub), sliding-window
 > circuit breakers, and automated reconciliation systems to find and fix discrepancies across
 > ledger databases."* This is arguably **the most important technical file** — it's the literal
-> shape of Stake's hardest engineering problem, and it maps cleanly onto your Red Marker
+> shape of FinCom's hardest engineering problem, and it maps cleanly onto your Red Marker
 > integration work (Seismic, Adobe, Atlassian, Microsoft).
 
 ---
 
 ## The core insight
 
-Stake doesn't own execution/clearing — **FinClear (AUS)** and **DriveWealth (US)** do. So a huge
-share of Stake's reliability is really **"how do we stay correct and available when a third party
+FinCom doesn't own execution/clearing — **FinClear (AUS)** and **DriveWealth (US)** do. So a huge
+share of FinCom's reliability is really **"how do we stay correct and available when a third party
 we don't control is slow, down, returns errors, or disagrees with our ledger?"** Everything below
 answers that.
 
@@ -86,7 +86,7 @@ executed. Never blindly retry a non-idempotent execution. Options:
 
 ## 4. Reconciliation (the financial-grade safety net — emphasise this)
 
-Because Stake's internal ledger is a **mirror** of partner records (CHESS holdings via FinClear,
+Because FinCom's internal ledger is a **mirror** of partner records (CHESS holdings via FinClear,
 US custody via DriveWealth), you must **continuously prove they agree** and **auto-heal** when
 they don't.
 
@@ -124,7 +124,7 @@ they don't.
 - **Red Marker:** "I rebuilt the product as an API-first, multi-tenant platform and ran complex
   integrations with Seismic, Adobe, Atlassian, Aprimo, Microsoft Office. Same discipline —
   adapters per partner, resilient async pipelines, never trusting an external call to be fast or
-  up." Then bridge: "Stake's version is higher-stakes because the payload is money and the
+  up." Then bridge: "FinCom's version is higher-stakes because the payload is money and the
   backstop is reconciliation."
 - **hardtofind:** "Real-time observability (StatsD/Graphite/Grafana) and a platform that held
   through Black Friday — that's the burst-absorption and degradation thinking, just on the

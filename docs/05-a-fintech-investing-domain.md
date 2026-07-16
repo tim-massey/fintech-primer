@@ -17,7 +17,7 @@ A customer taps "Buy 10 NAB." What actually happens:
    cash (move from *available* → *reserved*). Reject if insufficient.
 2. **Order capture** — create an order with a type (below), persist it, assign an internal id +
    **idempotency key**, emit `OrderPlaced`.
-3. **Routing to market** — Stake routes to the partner: **FinClear** (ASX) or **DriveWealth**
+3. **Routing to market** — FinCom routes to the partner: **FinClear** (ASX) or **DriveWealth**
    (US). The partner is the **market participant** that actually touches the exchange.
 4. **Execution / fill** — the exchange matches the order against a counterparty. May be **fully
    filled, partially filled, or unfilled**. Partner sends back **fills** (price, quantity, time).
@@ -32,7 +32,7 @@ A customer taps "Buy 10 NAB." What actually happens:
 8. **Custody / registration** — **ASX:** shares sit under the customer's **own HIN** in CHESS
    (CHESS-sponsored = legal ownership in their name). **US:** held in custody by DriveWealth
    (beneficial ownership; typically street name / custodial model).
-9. **Reconciliation** — Stake's ledger is checked against partner records each cycle (file 02).
+9. **Reconciliation** — FinCom's ledger is checked against partner records each cycle (file 02).
 
 > The single most important domain insight for engineering: **trade time ≠ settlement time.**
 > Between them, cash and stock are in an *in-between, reserved/pending* state. Your data model
@@ -92,12 +92,12 @@ it undercounts states and invites illegal combinations (e.g. "SETTLED order, sti
   from the ledger (eventual is fine; stale-by-seconds is acceptable; it must *never* be confused
   with the authoritative cash/position state).
 - Sources: exchange feeds via partners / market-data vendors. Reference data (the instrument
-  universe, ~2,500 ASX + ~9,500 US per Stake) needs its own pipeline and is a good `GLOBAL`-style
+  universe, ~2,500 ASX + ~9,500 US per FinCom) needs its own pipeline and is a good `GLOBAL`-style
   read-mostly dataset (file 01).
 
 ## 5. Regulation (engineer-level fluency, not lawyer-level)
 
-- **ASIC** — conduct regulator; Stake holds an **AFSL**. Engineering decisions can have licence
+- **ASIC** — conduct regulator; FinCom holds an **AFSL**. Engineering decisions can have licence
   implications.
 - **AUSTRAC / AML-CTF** — anti-money-laundering & counter-terrorism-financing; drives **KYC**
   (Trulioo/Sumsub/Onfido), transaction monitoring, **SMRs/threshold reporting.**
@@ -128,10 +128,10 @@ That paragraph, delivered confidently, closes your biggest gap and turns it into
 
 ## 7. Fastest way to actually *get* it
 
-- **Use the product.** Open a Stake account, place a tiny ASX trade and a tiny US trade. Watch:
+- **Use the product.** Open a FinCom account, place a tiny ASX trade and a tiny US trade. Watch:
   buying-power reservation, order status transitions, the **pending vs settled** distinction, FX
   on the US funding, settlement timing, your HIN. One hour in the app > ten hours reading.
-- Read Stake's own academy posts ("What is CHESS?", settlement, market hours) — they're written
+- Read FinCom's own academy posts ("What is CHESS?", settlement, market hours) — they're written
   for customers and are exactly the right altitude.
 
 ---
@@ -156,4 +156,4 @@ That paragraph, delivered confidently, closes your biggest gap and turns it into
 - [ ] Order types: market, limit, stop, GTC/day, fractional + out-of-hours queueing.
 - [ ] Corporate actions & FX mutate the ledger outside trades (mention unprompted).
 - [ ] CHESS/HIN/CHESS-sponsored; ASIC/AFSL/AUSTRAC/client-money/breach-reporting; SEC/FINRA/T+1.
-- [ ] Have actually placed a trade in the Stake app.
+- [ ] Have actually placed a trade in the FinCom app.
